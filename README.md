@@ -3,7 +3,7 @@
 chtop is a top-like utility for real-time ClickHouse queries monitoring. It
 aims to resemble [innotop](https://github.com/innotop/innotop).
 
-It only needs Python 3.10 or later, without any other dependency. Contributions
+It only needs Python 3.6 or later, without any other dependency. Contributions
 are more than welcome!
 
 ## Installation
@@ -13,7 +13,7 @@ Download `chtop.py` from the
 with `python3 chtop.py`, or install the `chtop` command with
 [pipx](https://pipx.pypa.io):
 
-    pipx install git+https://github.com/exogroup/chtop@v0.2.0
+    pipx install git+https://github.com/exogroup/chtop@v0.2.1
 
 ## Usage
 

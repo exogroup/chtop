@@ -25,6 +25,7 @@ import curses
 import http.client
 import json
 import os
+import re
 import sys
 import tempfile
 import time
@@ -145,7 +146,7 @@ def to_row(process):
         **process,
         "proxy_user": proxy.get("CHProxy-User", MISSING),
         "remote_address": proxy.get("RemoteAddr", MISSING),
-        "address": process["address"].removeprefix("::ffff:"),
+        "address": re.sub("^::ffff:", "", process["address"]),
         "elapsed": f"{process['elapsed']:.1f}",
     }
 
