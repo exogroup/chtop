@@ -158,7 +158,7 @@ class AppTest(unittest.TestCase):
             self.screen.reset_mock()
             self.screen.getmaxyx.return_value = (rows, 5)
             self.app.draw()
-            lines = {call.args[0]: call.args[2] for call in self.screen.insstr.call_args_list}
+            lines = {args[0]: args[2] for args, _ in self.screen.insstr.call_args_list}
             self.assertLess(max(lines), rows)
             self.assertLessEqual(max(map(len, lines.values())), 5)
             if rows > 2:
@@ -166,14 +166,14 @@ class AppTest(unittest.TestCase):
 
     def test_exports(self):
         self.press("e")
-        report = self.app.message.removeprefix("Exported to: ")
+        report = self.app.message.replace("Exported to: ", "")
         self.addCleanup(os.unlink, report)
         with open(report, encoding="utf-8") as f:
             self.assertEqual(json.load(f), self.app.result)
         self.assertEqual(stat.S_IMODE(os.stat(report).st_mode), 0o600)
 
         self.press("s", "e")
-        single = self.app.message.removeprefix("Exported to: ")
+        single = self.app.message.replace("Exported to: ", "")
         self.addCleanup(os.unlink, single)
         with open(single, encoding="utf-8") as f:
             self.assertEqual(f.read(), "SELECT 1")

@@ -1,12 +1,12 @@
 [tool.poetry]
 name = "exogroup-chtop"
-version = "0.2.0"
+version = "0.2.1"
 description = "A top-like utility for real-time ClickHouse queries monitoring."
 authors = ["EXADS <root@exads.com>"]
 readme = "README.md"
 
 [tool.poetry.dependencies]
-python = "^3.10"
+python = "^3.6"
 
 [build-system]
 requires = ["poetry-core"]
